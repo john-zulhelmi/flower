@@ -15,14 +15,20 @@
 """Flower server tests"""
 
 
-from .server import message
+import numpy as np
+
+from .server import aggregate
 
 
-def test_message():
-    """Test message function"""
+def test_aggregate():
+    """Test aggregate function"""
+
     # Prepare
-    expected = "server started"
+    expected = np.array([[1, 2, 3], [4, 5, 6]])
+    not_expected = np.array([[4, 5, 6], [1, 2, 3],])
+
     # Execute
-    actual = message()
+    actual = aggregate([(expected, 1), (not_expected, 2)])
+
     # Assert
-    assert actual == expected
+    np.testing.assert_equal(expected, actual)
