@@ -12,9 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
-"""Flower main package"""
+"""Flower main package."""
 
 from .client import Client
 from .client_manager import SimpleClientManager
+from .history import History
 from .server import Server
 from .typing import Weights
