@@ -22,13 +22,11 @@ import tensorflow as tf
 
 
 def keras_evaluate(
-    model: tf.keras.Model, dataset: tf.data.Dataset
+    model: tf.keras.Model, dataset: tf.data.Dataset, batch_size: int
 ) -> Tuple[float, float]:
     """Evaluate the model using model.evaluate(...)."""
-    ds_test = dataset.batch(batch_size=32, drop_remainder=False).prefetch(
-        buffer_size=tf.data.experimental.AUTOTUNE
-    )
-    loss, acc = model.evaluate(x=ds_test)
+    ds_test = dataset.batch(batch_size=batch_size, drop_remainder=False)
+    loss, acc = model.evaluate(ds_test)
     return float(loss), float(acc)
 
 
@@ -40,12 +38,8 @@ def keras_fit(
     callbacks: List[tf.keras.callbacks.Callback],
 ) -> None:
     """Train the model using model.fit(...)."""
-    ds_train = (
-        dataset.repeat(count=num_epochs)
-        .batch(batch_size=batch_size, drop_remainder=False)
-        .prefetch(buffer_size=tf.data.experimental.AUTOTUNE)
-    )
-    model.fit(x=ds_train, callbacks=callbacks, verbose=2)
+    ds_train = dataset.batch(batch_size=batch_size, drop_remainder=False)
+    model.fit(ds_train, epochs=num_epochs, callbacks=callbacks, verbose=2)
 
 
 # pylint: disable-msg=too-many-arguments,invalid-name
@@ -62,7 +56,7 @@ def build_dataset(
     tf_ds = tf_ds.map(
         lambda x, y: (
             tf.cast(x, tf.float32) / 255.0,
-            tf.one_hot(indices=tf.cast(y, tf.int64), depth=num_classes, axis=1),
+            tf.one_hot(indices=tf.cast(y, tf.int64), depth=num_classes),
         ),
         num_parallel_calls=tf.data.experimental.AUTOTUNE,
     )
