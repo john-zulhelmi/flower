@@ -38,5 +38,5 @@ The provided AMI is a bare Ubuntu 18.04 image which was modified with the
 ### Execution
 To execute the script simply do:
 ```bash
-python -m flower_benchmark.tf_fashion_mnist.run-aws
+python -m flower_benchmark.tf_fashion_mnist.run_aws
 ```

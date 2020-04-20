@@ -53,7 +53,7 @@ def client_command(cid: int, num_clients: int, server_ip: str) -> str:
 def watch_and_shutdown_command() -> str:
     """Return command which shuts down the instance after no benchmark is running anymore."""
     return (
-        "screen -d -m bash -c 'while [[ $(ps a | grep flower_benchmark) ]]; "
+        "screen -d -m bash -c 'while [[ $(ps a | grep [f]lower_benchmark) ]]; "
         + "do sleep 1; done; sudo shutdown -P now'"
     )
 
