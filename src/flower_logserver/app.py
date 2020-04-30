@@ -13,9 +13,12 @@
 # limitations under the License.
 # ==============================================================================
 """Simple flask server log server."""
-import json
+
+import logging
 
 from flask import Flask, request
+
+logging.getLogger("werkzeug").setLevel(logging.ERROR)
 
 APP = Flask(__name__)
 
@@ -23,5 +26,8 @@ APP = Flask(__name__)
 @APP.route("/log", methods=["POST"])
 def index() -> str:
     """Handle logs."""
-    print(json.dumps(request.form, indent=2))
+    line = request.form
+    print(
+        f"{line['levelname']} | {line['filename']}:{line['lineno']} | {line['message']}\n"
+    )
     return ""
