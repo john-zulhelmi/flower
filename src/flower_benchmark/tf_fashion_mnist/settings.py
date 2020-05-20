@@ -12,46 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
-"""Provides a variaty of benchmark settings."""
+"""Provides a variaty of benchmark settings for Fashion-MNIST."""
 
-from dataclasses import dataclass
 from typing import List
 
-
-@dataclass
-class ServerSetting:
-    """Settings for the server."""
-
-    rounds: int
-    min_num_clients: int
-    sample_fraction: float
-    min_sample_size: int
-    training_round_timeout: int
-    lr_initial: float
-    dry_run: bool
-
-
-@dataclass
-class ClientSetting:
-    """Settings for the client."""
-
-    # Individual per client
-    cid: str
-    partition: int
-    delay_factor: float
-
-    # Same across all clients
-    iid_fraction: float
-    num_clients: int
-    dry_run: bool
-
-
-@dataclass
-class Setting:
-    """One specific training setting."""
-
-    server: ServerSetting
-    clients: List[ClientSetting]
+from flower_benchmark.setting import ClientSetting, ServerSetting, Setting
 
 
 def get_setting(name: str) -> Setting:
