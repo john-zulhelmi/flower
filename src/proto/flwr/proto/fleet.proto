@@ -15,7 +15,9 @@
 
 syntax = "proto3";
 
-package flwr.server.fleet.proto;
+package flwr.proto;
+
+import "flwr/proto/task.proto";
 
 service Fleet {
   // Get tasks
@@ -26,11 +28,9 @@ service Fleet {
 }
 
 // GetTasks messages
-message Task { string id = 1; }
 message GetTasksRequest {}
 message GetTasksResponse { repeated Task task = 1; }
 
 // CreateResults messages
-message Result { string task_id = 1; }
 message CreateResultsRequest { repeated Result results = 1; }
 message CreateResultsResponse {}
