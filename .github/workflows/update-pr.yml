@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Automatically update mergeable PRs
-        uses: adRise/update-pr-branch@cd305ecbd76bf63056c9400ce2c725293fc3e0c0 # v0.7.0
+        uses: adRise/update-pr-branch@1982757e254dab9d5bbb8478b35a2b20411270d9 # v0.10.1
         with:
           token: ${{ secrets.FLWRMACHINE_TOKEN }}
           base: 'main'
